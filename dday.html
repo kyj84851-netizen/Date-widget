@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>임용 디데이</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --num:#1c1c1c; --text:#555555; --leaf:#86c376; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#191919; --num:#ececec; --text:#b8b8b8; }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; overflow:hidden; background:var(--bg); }
+  body { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2vh;
+    font-family:'Nanum Myeongjo','AppleMyungjo','Batang',serif; white-space:nowrap; line-height:1.2; }
+  .title { display:flex; align-items:center; gap:.4em; color:var(--text); font-weight:700; font-size:min(5vw, 15vh); }
+  svg { width:1.2em; height:1.2em; fill:var(--leaf); }
+  #dday { color:var(--num); font-weight:800; font-size:min(16vw, 50vh); }
+</style>
+</head>
+<body>
+  <div class="title">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true">
+      <path id="leaf" d="M0 0C-8-10-28-20-24-36C-20-49-4-46 0-36C4-46 20-49 24-36C28-20 8-10 0 0Z" transform="rotate(45)" stroke="var(--bg)" stroke-width="3"/>
+      <g stroke="var(--bg)" stroke-width="3"><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/></g>
+    </svg>
+    초등 임용고시 1차
+  </div>
+  <div id="dday"></div>
+<script>
+  // 시험일을 바꾸려면 여기를 수정하세요 (월은 1을 뺀 숫자)
+  const EXAM = Date.UTC(2027, 10, 6);
+  function render() {
+    const n = new Date();
+    const d = Math.round((EXAM - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
+    document.getElementById('dday').textContent = d > 0 ? 'D-' + d : d === 0 ? 'D-DAY' : 'D+' + (-d);
+  }
+  render();
+  setInterval(render, 30000);
+  document.addEventListener('visibilitychange', render);
+</script>
+</body>
+</html>
