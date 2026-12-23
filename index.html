@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>날짜 위젯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --date:#1c1c1c; --day:#6b6b6b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#191919; --date:#ececec; --day:#a8a8a8; }
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; overflow:hidden; background:var(--bg); }
+  body {
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:min(1.5vw, 4vh);
+    font-family:'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    white-space:nowrap; line-height:1.2;
+  }
+  /* 요일 크기와 날짜 크기는 아래 값을 바꾸면 돼요 */
+  #day  { color:var(--day);  font-weight:700; font-size:clamp(14px, min(6vw, 22vh), 34px); letter-spacing:.08em; }
+  #date { color:var(--date); font-weight:800; font-size:clamp(20px, min(9vw, 38vh), 56px); }
+</style>
+</head>
+<body>
+  <div id="day"></div>
+  <time id="date"></time>
+<script>
+  function render() {
+    const now = new Date();
+    const days = ['일','월','화','수','목','금','토'];
+    document.getElementById('day').textContent = days[now.getDay()] + '요일';
+    const el = document.getElementById('date');
+    el.textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+    el.dateTime = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  }
+  render();
+  // 자정이 지나거나 창으로 돌아오면 날짜 갱신
+  setInterval(render, 30000);
+  document.addEventListener('visibilitychange', render);
+</script>
+</body>
+</html>
